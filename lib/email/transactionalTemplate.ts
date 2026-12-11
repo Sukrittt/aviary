@@ -9,7 +9,7 @@ const C = { bg: '#ffffff', ink: '#1e1d1a', body: '#3d3a35', muted: '#625f58', su
 // Most email clients ignore webfonts, so Geist only shows where it's installed; the system stack covers the rest.
 const DISPLAY = "Geist, -apple-system, 'Segoe UI', Roboto, sans-serif"
 const BODY = DISPLAY
-const MARK_URL = 'https://useaviary.com/apple-touch-icon.png'
+const MARK_URL = 'https://www.useaviary.com/apple-touch-icon.png'
 
 export interface TransactionalEmail {
   subject: string
@@ -67,7 +67,7 @@ ${input.details.map(([label, value]) => `<table role="presentation" width="100%"
 ${input.secondary ? `<p style="margin:18px 0 0;font-family:${BODY};font-size:15px;font-weight:700;"><a href="${e(input.secondary.url)}" style="color:${C.accentInk};text-decoration:none;">${e(input.secondary.label)} &rarr;</a></p>` : ''}
 <p style="margin:32px 0 0;font-family:${BODY};font-size:15px;line-height:24px;color:${C.body};">Happy budgeting,<br><strong style="color:${C.ink};">${e(signature)}</strong></p>
 </td></tr>
-<tr><td style="padding:32px 0 0;font-family:${BODY};font-size:13px;line-height:21px;color:${C.muted};">${e(input.reason)}<br>Questions? Just reply, or write to <a href="mailto:${SUPPORT_EMAIL}" style="color:${C.accentInk};">${SUPPORT_EMAIL}</a>.<br><a href="https://useaviary.com" style="color:${C.muted};">useaviary.com</a>${input.unsubscribeUrl ? ` · <a href="${e(input.unsubscribeUrl)}" style="color:${C.muted};">Unsubscribe</a>` : ''}</td></tr>
+<tr><td style="padding:32px 0 0;font-family:${BODY};font-size:13px;line-height:21px;color:${C.muted};">${e(input.reason)}<br>Questions? Just reply, or write to <a href="mailto:${SUPPORT_EMAIL}" style="color:${C.accentInk};">${SUPPORT_EMAIL}</a>.<br><a href="https://www.useaviary.com" style="color:${C.muted};">useaviary.com</a>${input.unsubscribeUrl ? ` · <a href="${e(input.unsubscribeUrl)}" style="color:${C.muted};">Unsubscribe</a>` : ''}</td></tr>
 </table></td></tr></table></body></html>`
   const details = input.details?.length ? `\n${input.details.map(([label, value]) => `${label}: ${value}`).join('\n')}\n` : ''
   const secondary = input.secondary ? `\n${input.secondary.label}: ${input.secondary.url}` : ''
