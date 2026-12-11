@@ -60,7 +60,7 @@ describe('lifecycle queue', () => {
     const first = await retryLifecycleEmails()
     expect(first).toMatchObject({ queued: 1, sent: 1 })
     expect(sentTo()).toEqual([expect.objectContaining({ to: 'quiet@example.com', subject: 'Log one spend today', from: 'Sukrit from Aviary <hello@useaviary.com>' })])
-    expect(sentTo()[0].headers?.['List-Unsubscribe']).toMatch(/^<https:\/\/useaviary\.com\/api\/email\/unsubscribe\?t=u%3Aquiet\./)
+    expect(sentTo()[0].headers?.['List-Unsubscribe']).toMatch(/^<https:\/\/www\.useaviary\.com\/api\/email\/unsubscribe\?t=u%3Aquiet\./)
     expect(await retryLifecycleEmails()).toMatchObject({ queued: 0, sent: 0 })
     expect(await outbox().countDocuments()).toBe(1)
   })
