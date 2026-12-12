@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { pageMetadata } from '@/lib/seo'
 import { COMPARE_CHECKED } from '@/lib/content'
 import { CompareTable, ContentPage, SoftCta, Sources } from '@/src/components/content/ContentPage'
@@ -14,6 +15,7 @@ export default function MoneyManagerPage() {
       <li><strong>A plan, not a ledger.</strong> Aviary shows what’s left in Eating out before you order.</li>
       <li><strong>Help to keep logging.</strong> Most people stop logging in the first week. Aviary learns your routine and nudges you with the details filled in.</li>
       <li><strong>No ads.</strong> Aviary is paid for by subscriptions, and your data is never sold.</li>
+      <li><strong>Your history comes too.</strong> Export your data from Money Manager to Excel and upload it when you set up Aviary.</li>
     </ul>
     <p>Money Manager still makes sense if you want detailed bookkeeping across many accounts and cards, a one-time price, or an iPhone app.</p>
 
@@ -44,6 +46,16 @@ export default function MoneyManagerPage() {
       <li><strong>More platforms.</strong> It’s on iPhone and iPad, and you can work on your data from a PC.</li>
       <li><strong>Trust at scale.</strong> Over 10 million downloads on Google Play in India and a 4.6 rating.</li>
     </ul>
+
+    <h2>Bring your history over in one upload</h2>
+    <p>You don’t start from zero. It’s one file and one review screen.</p>
+    <ol>
+      <li>In Money Manager, open the Trans. tab and switch to Total.</li>
+      <li>Tap Export data to Excel and send the file to your email.</li>
+      <li>Start Aviary, pick “I’m switching apps”, then Money Manager, and upload the file.</li>
+      <li>Check what Aviary found, then tap “Looks right, set me up”.</li>
+    </ol>
+    <p>Your categories and transaction history come along. Already using Aviary? Import from Settings instead. That adds your older history and leaves your current budget as it is. <Link href="/sign-in">Sign in to start the import</Link>.</p>
 
     <Sources checked={COMPARE_CHECKED} links={[
       ['https://play.google.com/store/apps/details?id=com.realbyteapps.moneymanagerfree', 'Money Manager on Google Play (free version)'],
