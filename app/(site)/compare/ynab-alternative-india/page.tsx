@@ -14,6 +14,7 @@ export default function YnabAlternativePage() {
     <ul>
       <li><strong>About a seventh of the price.</strong> ₹199 a month, against ₹1,349 for YNAB on the App Store in India, or $14.99 on its website.</li>
       <li><strong>The same method.</strong> Every rupee gets a job before you spend it, just like YNAB. There’s nothing to relearn.</li>
+      <li><strong>Your YNAB history comes too.</strong> Export your plan from YNAB and upload the zip when you set up Aviary.</li>
       <li><strong>Built for how you’ll log in India.</strong> YNAB’s bank import doesn’t reach Indian banks, so you’d type spends in by hand there too. Aviary is designed for that, with nudges, one-line catch-up and bill scanning.</li>
     </ul>
     <p>YNAB still makes sense if you need an iPhone app today, or bank in the US, Canada, the UK or the EU.</p>
@@ -48,6 +49,16 @@ export default function YnabAlternativePage() {
     <h2>Is the method the same?</h2>
     <p>Close enough that you won’t have to relearn anything. YNAB asks “What’s it for?” each time money comes in. Aviary calls the same step assigning money to categories, and keeps what’s unassigned in Ready to Assign. Each new month keeps the amounts you assigned last month, so you don’t start from scratch. If you’re new to it, start with our <Link href="/tools/salary-budget-planner">salary budget planner</Link> to see a month split into categories.</p>
 
+    <h2>Bring your YNAB history over in one upload</h2>
+    <p>Years of YNAB history don’t have to stay behind. It takes one file and one review screen.</p>
+    <ol>
+      <li>In the YNAB web app, click your plan’s name at the top left and choose Export plan. You’ll get a zip.</li>
+      <li>Start Aviary and pick “I’m switching apps”, then YNAB.</li>
+      <li>Upload the zip as it is. There’s no need to unzip it.</li>
+      <li>Check what Aviary found, then tap “Looks right, set me up”.</li>
+    </ol>
+    <p>Your categories, balances and transactions come along. <Link href="/sign-in">Sign in to start the import</Link>.</p>
+
     <Sources checked={COMPARE_CHECKED} links={[
       ['https://www.ynab.com/pricing', 'YNAB pricing and FAQ (price, trial, direct import countries, currency)'],
       ['https://www.ynab.com/our-app-lineup', 'YNAB app lineup (platforms)'],
@@ -55,8 +66,6 @@ export default function YnabAlternativePage() {
       ['https://apps.apple.com/in/app/ynab/id1010865877', 'YNAB on the App Store, India (rupee prices, trial)'],
       ['https://play.google.com/store/apps/details?id=com.youneedabudget.evergreen.app', 'YNAB on Google Play'],
     ]} />
-    <h2>Bringing your YNAB plan</h2>
-    <p>Years of YNAB history don’t have to stay behind. In the YNAB web app, open the plan menu and choose Export plan. When you set up Aviary, pick “I’m switching apps”, choose YNAB and upload the zip as it is. Your categories, balances and transactions come along. <Link href="/sign-in">Sign in to start the import</Link>.</p>
     <SoftCta title="Try the method in rupees" placement="compare_ynab">Aviary’s free for 30 days with no card. Set up your categories, log a week, and see if it clicks.</SoftCta>
   </ContentPage>
 }
