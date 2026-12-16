@@ -22,7 +22,8 @@ describe('blog posts', () => {
     const posts = await allPosts({ scheduled: true })
     const live = posts.filter((p) => isLive(p))
     expect(postLinks(...posts.map((p) => p.slug))).toEqual(live.map((p) => ({ href: p.path, label: p.title, description: p.description })))
-    expect(live.length).toBeLessThan(posts.length)
+    // Keeps the scheduled filter covered after every post has gone live.
+    expect(posts.some((p) => !isLive(p, new Date('2026-01-01')))).toBe(true)
   })
 
   it('each have complete frontmatter, 1,200 to 2,000 words, and related links that exist', async () => {

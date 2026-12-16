@@ -57,7 +57,7 @@ export default function YnabAlternativePage() {
       <li>Upload the zip as it is. There’s no need to unzip it.</li>
       <li>Check what Aviary found, then tap “Looks right, set me up”.</li>
     </ol>
-    <p>Your categories, balances and transactions come along. <Link href="/sign-in">Sign in to start the import</Link>.</p>
+    <p>Your categories, this month’s assigned amounts, your account names and your transaction history come along. Transfers between accounts and starting balances are left out, since they aren’t spending. <Link href="/sign-in">Sign in to start the import</Link>.</p>
 
     <Sources checked={COMPARE_CHECKED} links={[
       ['https://www.ynab.com/pricing', 'YNAB pricing and FAQ (price, trial, direct import countries, currency)'],
