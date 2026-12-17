@@ -6,6 +6,7 @@ export const metadata = pageMetadata('/tools/budget-for-15000-salary')
 
 export default function Budget15kPage() {
   return <SalaryBudget salary={15000} path="/tools/budget-for-15000-salary" faqs={[
+    { q: 'Is ₹15,000 a month a good salary?', a: 'It’s an entry-level salary. It covers one person’s basics in a smaller city or while living with family, but in a metro a room and food can take almost all of it. It’s a fine place to start: the habits you build on ₹15,000 are the ones that carry you to ₹30,000.' },
     { q: 'How much should I save from a ₹15,000 salary?', a: 'Aim for ₹3,000 a month, which is 20%. If that’s too much right now, start with ₹500 or ₹1,000 and raise it with every increment. Move it out on salary day so it never sits with your spending money.' },
     { q: 'How can I save money from a ₹15,000 salary?', a: 'Rent and food are most of the month, so start there: living with family or sharing a room frees up the most. Then cut the small repeats like food delivery, cabs and unused subscriptions. Check what’s left in a category before you spend from it.' },
     { q: 'How much rent can I afford on ₹15,000?', a: 'About ₹3,500 is comfortable and ₹4,500 is a stretch. Above that, the plan takes it out of wants first. At ₹9,000 rent there’s nothing left for wants at all.' },
