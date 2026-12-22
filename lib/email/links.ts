@@ -10,7 +10,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
  */
 export type LinkSubject = `u:${string}` | `l:${string}`
 
-const SITE = 'https://useaviary.com'
+const SITE = 'https://www.useaviary.com'
 
 function key(): Buffer {
   const secret = process.env.CRON_SECRET

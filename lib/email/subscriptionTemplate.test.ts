@@ -20,7 +20,7 @@ describe('subscription email mapping', () => {
     expect(email.html).toContain('&lt;Alex&gt;')
     expect(email.text).toContain('https://play.google.com/store/account/subscriptions')
     expect(email.text).toContain('your current access is shown in Aviary')
-    expect(subscriptionTemplate('paid', null, 'web', null).text).toContain('https://useaviary.com/account')
+    expect(subscriptionTemplate('paid', null, 'web', null).text).toContain('https://www.useaviary.com/account')
   })
   it('reads as a note from Sukrit and keeps the receipt details', () => {
     for (const kind of ['paid', 'failed', 'cancelled'] as const) {

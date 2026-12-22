@@ -60,7 +60,7 @@ describe('lifecycle queue', () => {
     const first = await retryLifecycleEmails()
     expect(first).toMatchObject({ queued: 1, sent: 1 })
     expect(sentTo()).toEqual([expect.objectContaining({ to: 'quiet@example.com', subject: 'Log one spend today', from: 'Sukrit from Aviary <hello@useaviary.com>' })])
-    expect(sentTo()[0].headers?.['List-Unsubscribe']).toMatch(/^<https:\/\/useaviary\.com\/api\/email\/unsubscribe\?t=u%3Aquiet\./)
+    expect(sentTo()[0].headers?.['List-Unsubscribe']).toMatch(/^<https:\/\/www\.useaviary\.com\/api\/email\/unsubscribe\?t=u%3Aquiet\./)
     expect(await retryLifecycleEmails()).toMatchObject({ queued: 0, sent: 0 })
     expect(await outbox().countDocuments()).toBe(1)
   })
@@ -117,7 +117,7 @@ describe('lifecycle queue', () => {
     const [message] = vi.mocked(sendEmail).mock.calls[0]
     expect(message.subject).toBe('Most budgets die on day 4')
     expect(message.text).toContain('every few days I’ll send you one short, useful money idea')
-    expect(message.text).toContain('Unsubscribe: https://useaviary.com/emails?t=')
+    expect(message.text).toContain('Unsubscribe: https://www.useaviary.com/emails?t=')
     expect(await outbox().findOne()).toMatchObject({ _id: `lifecycle/old/${EVERGREEN[0]}`, kind: 'lifecycle' })
   })
 
@@ -142,7 +142,7 @@ describe('salary planner leads', () => {
     const [message] = vi.mocked(sendEmail).mock.calls[0]
     expect(message.subject).toBe('Your ₹50,000 salary split')
     expect(message.text).toContain('Groceries: ₹5,000')
-    expect(message.text).toContain('https://useaviary.com/emails?ask=tips&t=l%3A')
+    expect(message.text).toContain('https://www.useaviary.com/emails?ask=tips&t=l%3A')
     await db.collection(LEADS).updateOne({ _id: leadId('lead@example.com') as never }, { $set: { createdAt: ago(3) } })
     await outbox().updateMany({}, { $set: { 'delivery.queuedAt': ago(3) } })
     expect(await prepareLifecycleEmails(db, now, 15)).toBe(0)

@@ -12,7 +12,7 @@ export function welcomeTemplate(name: string | null = null) {
       'Aviary works on the web and in the app, so use whichever’s handy.',
       'P.S. Hit reply and tell me why you signed up. I read every one, and it shapes what I build next.',
     ],
-    cta: 'Open Aviary', url: 'https://useaviary.com/', secondary: { label: 'Get the Android app', url: 'https://play.google.com/store/apps/details?id=com.sukrit04.envelope' },
+    cta: 'Open Aviary', url: 'https://www.useaviary.com/', secondary: { label: 'Get the Android app', url: 'https://play.google.com/store/apps/details?id=com.sukrit04.envelope' },
     reason: 'You’re getting this because you signed up for Aviary.',
   })
 }
