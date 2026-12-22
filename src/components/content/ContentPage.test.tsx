@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import ExcelJS from 'exceljs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -15,6 +16,10 @@ import Budget25kPage from '@/app/(site)/tools/budget-for-25000-salary/page'
 import Budget30kPage from '@/app/(site)/tools/budget-for-30000-salary/page'
 import Budget50kPage from '@/app/(site)/tools/budget-for-50000-salary/page'
 import Budget80kPage from '@/app/(site)/tools/budget-for-80000-salary/page'
+import Budget35kPage from '@/app/(site)/tools/budget-for-35000-salary/page'
+import Budget45kPage from '@/app/(site)/tools/budget-for-45000-salary/page'
+import Budget70kPage from '@/app/(site)/tools/budget-for-70000-salary/page'
+import TemplatePage from '@/app/(site)/tools/monthly-budget-template/page'
 import SinkingFundPage from '@/app/(site)/tools/sinking-fund-calculator/page'
 import { Calculator503020, RentCalculator, SalaryPlanner, SinkingFundCalculator } from './Calculators'
 
@@ -73,11 +78,28 @@ describe('content pages', () => {
   })
 
   it('have em-dash-free copy', () => {
-    for (const Page of [YnabPage, YnabGlobalPage, SpreadsheetPage, WalletPage, SpendeePage, Budget15kPage, Budget25kPage, Budget30kPage, Budget50kPage, Budget80kPage, SinkingFundPage]) expect(renderToStaticMarkup(<Page />)).not.toContain('—')
+    for (const Page of [YnabPage, YnabGlobalPage, SpreadsheetPage, WalletPage, SpendeePage, Budget15kPage, Budget25kPage, Budget30kPage, Budget35kPage, Budget45kPage, Budget50kPage, Budget70kPage, Budget80kPage, TemplatePage, SinkingFundPage]) expect(renderToStaticMarkup(<Page />)).not.toContain('—')
+  })
+
+  it('match the Excel template to the split shown on its page, with every rupee assigned', async () => {
+    const html = renderToStaticMarkup(<TemplatePage />)
+    expect(html).toContain('href="/templates/aviary-monthly-budget-template.xlsx"')
+    expect(renderToStaticMarkup(<SpreadsheetPage />)).toContain('href="/tools/monthly-budget-template"')
+    const wb = new ExcelJS.Workbook()
+    await wb.xlsx.readFile('public/templates/aviary-monthly-budget-template.xlsx')
+    expect(wb.worksheets.map((s) => s.name)).toEqual(['Budget', 'Expenses', 'Yearly costs'])
+    const budget = wb.getWorksheet('Budget')!
+    const salary = budget.getCell('B4').value as number
+    const shares = Array.from({ length: 11 }, (_, i) => [budget.getCell(9 + i, 1).value as string, budget.getCell(9 + i, 3).value as number] as const)
+    expect(shares.reduce((sum, [, share]) => sum + share, 0)).toBeCloseTo(1)
+    for (const [name, share] of shares) {
+      expect(html).toContain(`<th scope="row">${name}</th>`)
+      expect(html).toContain(`<td>${Math.round(share * 100)}%</td><td>₹${Math.round(salary * share).toLocaleString('en-IN')}</td>`)
+    }
   })
 
   it('link a spreadsheet template whose envelopes add up to the ₹45,000 salary', () => {
-    expect(renderToStaticMarkup(<SpreadsheetPage />)).toContain('href="/templates/aviary-envelope-budget-template.csv"')
+    expect(renderToStaticMarkup(<TemplatePage />)).toContain('href="/templates/aviary-envelope-budget-template.csv"')
     const rows = readFileSync('public/templates/aviary-envelope-budget-template.csv', 'utf8').trim().split('\n').slice(1, -1).map((r) => r.split(','))
     expect(rows).toHaveLength(11)
     expect(rows.reduce((sum, r) => sum + Number(r[1]), 0)).toBe(45000)

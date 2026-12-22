@@ -1,19 +1,11 @@
+import Link from 'next/link'
 import { pageMetadata } from '@/lib/seo'
 import { CompareTable, ContentPage, SoftCta } from '@/src/components/content/ContentPage'
 
 export const metadata = pageMetadata('/compare/budget-spreadsheet')
 
-const TEMPLATE = '/templates/aviary-envelope-budget-template.csv'
-
-/** The rows in public/templates/aviary-envelope-budget-template.csv. They add up to ₹45,000. */
-const ENVELOPES: [string, string][] = [
-  ['Rent', '₹13,000'], ['Groceries', '₹5,000'], ['Bills and phone', '₹2,500'], ['Transport', '₹2,500'],
-  ['Eating out', '₹3,000'], ['Shopping', '₹2,500'], ['Fun and subscriptions', '₹2,000'], ['Gifts', '₹1,000'],
-  ['Emergency fund', '₹4,500'], ['SIP', '₹7,500'], ['Health insurance set-aside', '₹1,500'],
-]
-
 export default function BudgetSpreadsheetPage() {
-  return <ContentPage section="compare" path="/compare/budget-spreadsheet" title="Aviary vs a budget spreadsheet" lede={<>A spreadsheet is how a lot of people start budgeting. It’s free, it’s flexible, and you can build it exactly the way you think. The trouble usually isn’t the sheet. It’s keeping it up to date.</>} related={['/compare/goodbudget', '/tools/salary-budget-planner', '/features/budget-without-bank-linking']}>
+  return <ContentPage section="compare" path="/compare/budget-spreadsheet" title="Aviary vs a budget spreadsheet" lede={<>A spreadsheet is how a lot of people start budgeting. It’s free, it’s flexible, and you can build it exactly the way you think. The trouble usually isn’t the sheet. It’s keeping it up to date.</>} related={['/tools/monthly-budget-template', '/compare/goodbudget', '/tools/salary-budget-planner', '/features/budget-without-bank-linking']}>
 
     <h2>The short version</h2>
     <p>If you’ve tried a budget sheet and stopped filling it in, Aviary is the better fit.</p>
@@ -27,7 +19,7 @@ export default function BudgetSpreadsheetPage() {
     <h2>Side by side</h2>
     <CompareTable them="Spreadsheet" rows={[
       ['Price', '₹199 a month after a 30-day free trial', 'Google Sheets is free with a Google account. Excel depends on your Microsoft plan'],
-      ['Setup', 'Pick categories and assign your take-home pay', 'Build it yourself, or start from our template below'],
+      ['Setup', 'Pick categories and assign your take-home pay', 'Build it yourself, or start from our free template'],
       ['Logging', 'Nudges with the amount and category filled in, one tap to log. Type several spends in one line, or scan a bill', 'Open the sheet, find the row and type the spend in'],
       ['Reminders', 'Learns your routine and nudges you to log', 'You remember to open it'],
       ['New month', 'Categories keep the same assigned amounts, plus what you didn’t spend', 'Copy last month’s tab, or clear the spends yourself'],
@@ -52,17 +44,8 @@ export default function BudgetSpreadsheetPage() {
       <li><strong>iPhone.</strong> Sheets and Excel both have iPhone apps. Aviary is on Android and the web for now.</li>
     </ul>
 
-    <h2>A free envelope budget template</h2>
-    <p>Want to try the method in a sheet first? Here’s a month for a ₹45,000 salary, split into 11 envelopes. Type what you spend in the Spent column, and Left shows what’s still there for each envelope.</p>
-    <p><a href={TEMPLATE} download>Download the envelope budget template (CSV)</a></p>
-    <p>It opens in Google Sheets (File &gt; Import) or Excel. Change the Assigned amounts to match your salary. The total should equal what lands in your account each month.</p>
-    <div className="table-scroll"><table>
-      <thead><tr><th scope="col">Envelope</th><th scope="col">Assigned</th></tr></thead>
-      <tbody>
-        {ENVELOPES.map(([name, amount]) => <tr key={name}><th scope="row">{name}</th><td>{amount}</td></tr>)}
-        <tr><th scope="row">Total</th><td>₹45,000</td></tr>
-      </tbody>
-    </table></div>
+    <h2>Want to try a sheet first?</h2>
+    <p>Fair. Our free <Link href="/tools/monthly-budget-template">monthly budget template</Link> works in Excel and Google Sheets, in rupees. It splits your salary into categories and shows what’s left in each as you log. Give it a month. If you’re still filling it in by week four, you may not need an app.</p>
 
     <h2>Moving from a sheet to Aviary</h2>
     <p>Your envelopes become categories. Add your take-home pay, assign it to categories until Ready to Assign is empty, and you’re set. Next month keeps the same amounts, so you only change what’s different.</p>
