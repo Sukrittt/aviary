@@ -46,7 +46,7 @@ export async function POST(req: Request) {
 
 export async function PUT(req: Request) {
   const auth = await getAuth(req)
-  const gate = await requireAccess(auth)
+  const gate = await requireAccess(auth, { setup: true })
   if (gate) return gate
   const guard = readOnlyGuard(auth, 'PUT')
   if (guard) return guard
