@@ -4,7 +4,8 @@ vi.mock('@/lib/access', () => ({
   getAuth: vi.fn(async () => ({ userId: 'user_a', readOnly: false, sessionId: null, spaceId: 'user_a', spaceOwnerId: 'user_a', spaceRole: 'owner' as const })),
   readOnlyGuard: vi.fn(() => null),
 }))
-vi.mock('@/lib/billing/guard', () => ({ requireAccess: vi.fn(async () => null) }))
+const requireAccess = vi.hoisted(() => vi.fn<(auth: unknown, opts?: { setup?: boolean }) => Promise<Response | null>>(async () => null))
+vi.mock('@/lib/billing/guard', () => ({ requireAccess }))
 vi.mock('@/lib/cache', () => ({ invalidate: vi.fn() }))
 
 type Doc = Record<string, unknown>
@@ -129,5 +130,20 @@ describe('POST /api/groups', () => {
     expect((await POST(req('POST', { name: 'Pets', icon: 'NotAnIcon' }))).status).toBe(400)
     expect((await POST(req('POST', { name: 'Pets', color: 'red' }))).status).toBe(400)
     expect(stores.groups.find((g) => g.name === 'Pets')).toBeUndefined()
+  })
+})
+
+describe('during onboarding, before the trial starts', () => {
+  // Mobile setup adds each group, then sets its icon with a PUT. A 402 there failed the whole save.
+  it('lets setup set a group icon but still blocks deleting', async () => {
+    requireAccess.mockImplementation(async (_auth, opts) =>
+      opts?.setup ? null : Response.json({ error: 'SUBSCRIPTION_REQUIRED' }, { status: 402 }))
+    try {
+      expect((await PUT(req('PUT', { name: 'Home', icon: 'House' }))).status).toBe(200)
+      expect(stores.groups.find((g) => g.name === 'Home')?.icon).toBe('House')
+      expect((await DELETE(deleteReq('Home'))).status).toBe(402)
+    } finally {
+      requireAccess.mockImplementation(async () => null)
+    }
   })
 })

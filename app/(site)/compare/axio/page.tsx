@@ -14,6 +14,7 @@ export default function AxioPage() {
       <li><strong>Your messages stay private.</strong> Aviary never asks for SMS access or a bank login.</li>
       <li><strong>A plan before you spend.</strong> Your salary gets split into categories at the start of the month, so you always know what’s left.</li>
       <li><strong>No loans, no Pay Later.</strong> Aviary makes money from your subscription, not from lending to you.</li>
+      <li><strong>Your history comes too.</strong> Email yourself axio’s statement CSV and upload it when you set up Aviary.</li>
     </ul>
     <p>axio still makes sense if you want spends tracked from SMS for free and you’re open to its credit products.</p>
 
@@ -42,6 +43,16 @@ export default function AxioPage() {
       <li><strong>Free.</strong> No subscription to track spending.</li>
       <li><strong>Credit when you want it.</strong> If you need Pay Later or a loan, it’s in the same app.</li>
     </ul>
+
+    <h2>Bring your history over in one upload</h2>
+    <p>Your axio spending history can come with you. It’s one file and one review screen.</p>
+    <ol>
+      <li>In axio’s Money Manager tab, tap your profile at the top right.</li>
+      <li>Under Expense Tracking, tap Email Statements. Check Spam or Promotions if the email doesn’t show up.</li>
+      <li>Start Aviary, pick “I’m switching apps”, then axio, and upload the CSV from that email, not the PDF.</li>
+      <li>Check what Aviary found, then tap “Looks right, set me up”.</li>
+    </ol>
+    <p>Your categories and transaction history come along. Already using Aviary? Import from Settings instead. That adds your older history and leaves your current budget as it is. <Link href="/sign-in">Sign in to start the import</Link>.</p>
 
     <Sources checked={COMPARE_CHECKED} links={[
       ['https://play.google.com/store/apps/details?id=com.daamitt.walnut.app', 'axio on Google Play'],

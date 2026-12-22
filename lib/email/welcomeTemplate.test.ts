@@ -31,11 +31,11 @@ describe('welcomeTemplate', () => {
   it('includes a working CTA, support link and plain-text equivalent', () => {
     const { html, text } = welcomeTemplate('Alex Smith')
     const doc = new DOMParser().parseFromString(html, 'text/html')
-    expect([...doc.querySelectorAll('a')].find(a => a.textContent?.includes('Open Aviary'))?.href).toBe('https://useaviary.com/')
+    expect([...doc.querySelectorAll('a')].find(a => a.textContent?.includes('Open Aviary'))?.href).toBe('https://www.useaviary.com/')
     expect(doc.querySelector('a[href^="mailto:"]')).not.toBeNull()
     expect(doc.querySelector('script')).toBeNull()
     expect(text).toContain('Hi Alex,')
-    expect(text).toContain('https://useaviary.com/')
+    expect(text).toContain('https://www.useaviary.com/')
     expect(text).not.toContain('<table')
   })
 })

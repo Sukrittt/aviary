@@ -38,5 +38,5 @@ export function subscriptionTemplate(kind: SubscriptionEmailKind, name: string |
       paragraphs: ['Auto-renewal for your Aviary subscription is now off.', ...(expiry && expiresAt!.getTime() > Date.now() ? [`You keep access until ${expiry}.`] : ['You can check your current access in Aviary.']), 'This isn’t a refund. You can manage your subscription anytime from your subscription settings.', 'P.S. If Aviary let you down somewhere, reply and tell me what. It’s the most useful thing I hear.'],
     },
   }[kind]
-  return transactionalTemplate({ ...content, name, note: true, signature: 'Sukrit', cta: 'Manage subscription', url: store === 'play' ? 'https://play.google.com/store/account/subscriptions' : 'https://useaviary.com/account', reason: 'You’re getting this because you have an Aviary subscription.' })
+  return transactionalTemplate({ ...content, name, note: true, signature: 'Sukrit', cta: 'Manage subscription', url: store === 'play' ? 'https://play.google.com/store/account/subscriptions' : 'https://www.useaviary.com/account', reason: 'You’re getting this because you have an Aviary subscription.' })
 }

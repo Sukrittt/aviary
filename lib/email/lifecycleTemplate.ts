@@ -8,7 +8,7 @@ import type { LeadStep, UserStep } from './lifecycleSteps'
  * link. Welcome and billing emails are signed by him too.
  */
 
-const SITE = 'https://useaviary.com'
+const SITE = 'https://www.useaviary.com'
 const go = (path: string, step: string) => `${SITE}${path}${path.includes('?') ? '&' : '?'}utm_source=email&utm_medium=lifecycle&utm_campaign=${step}`
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en-IN')} ${n === 1 ? one : many}`
 
