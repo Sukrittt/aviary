@@ -6,6 +6,7 @@ export const metadata = pageMetadata('/tools/budget-for-25000-salary')
 
 export default function Budget25kPage() {
   return <SalaryBudget salary={25000} path="/tools/budget-for-25000-salary" faqs={[
+    { q: 'Is ₹25,000 a month a good salary?', a: 'It’s a common first salary. It covers one person comfortably in most smaller cities, and it works in a metro if rent is shared and stays around ₹6,000 to ₹7,500. It’s tight if you rent alone in Mumbai or Bengaluru, or send money home. How much of it rent takes matters more than the number itself.' },
     { q: 'How much should I save from a ₹25,000 salary?', a: '₹5,000 a month, which is 20%. Put ₹2,500 in a separate savings account as an emergency fund and ₹2,500 in a SIP or recurring deposit. In a year that’s ₹30,000 put aside for emergencies.' },
     { q: 'How much rent can I afford on ₹25,000?', a: 'About ₹6,000 is comfortable and ₹7,500 is a stretch. At ₹10,000 rent, wants drop to ₹5,000 and savings stay at ₹5,000. At ₹12,500, wants fall to ₹2,500.' },
     { q: 'Where does a ₹25,000 salary usually go?', a: 'Mostly rent and food. The usual leaks are small food orders, daily autos or cabs, and subscriptions you forgot. Four ₹250 orders a week is ₹4,000 a month, more than the ₹3,000 eating out budget.' },
