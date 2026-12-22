@@ -7,8 +7,8 @@ import { SalaryPlanner } from './Calculators'
 import { postLinks } from '@/lib/blog'
 
 const SALARY_PAGES: [number, PagePath][] = [
-  [15000, '/tools/budget-for-15000-salary'], [20000, '/tools/budget-for-20000-salary'], [25000, '/tools/budget-for-25000-salary'], [30000, '/tools/budget-for-30000-salary'], [40000, '/tools/budget-for-40000-salary'], [50000, '/tools/budget-for-50000-salary'],
-  [60000, '/tools/budget-for-60000-salary'], [80000, '/tools/budget-for-80000-salary'], [100000, '/tools/budget-for-1-lakh-salary'],
+  [15000, '/tools/budget-for-15000-salary'], [20000, '/tools/budget-for-20000-salary'], [25000, '/tools/budget-for-25000-salary'], [30000, '/tools/budget-for-30000-salary'], [35000, '/tools/budget-for-35000-salary'], [40000, '/tools/budget-for-40000-salary'], [45000, '/tools/budget-for-45000-salary'], [50000, '/tools/budget-for-50000-salary'],
+  [60000, '/tools/budget-for-60000-salary'], [70000, '/tools/budget-for-70000-salary'], [80000, '/tools/budget-for-80000-salary'], [100000, '/tools/budget-for-1-lakh-salary'],
 ]
 
 /**
@@ -17,7 +17,7 @@ const SALARY_PAGES: [number, PagePath][] = [
  */
 export function SalaryBudget({ salary, path, intro, faqs, children }: { salary: number; path: PagePath; intro: ReactNode; faqs: { q: string; a: string }[]; children: ReactNode }) {
   const others = SALARY_PAGES.filter(([, p]) => p !== path).map(([, p]) => p)
-  return <ContentPage section="tools" path={path} title={`How to budget a ${lakhs(salary)} salary`} lede={intro} related={[...postLinks('first-salary-budget', '50-30-20-rule-india'), '/tools/salary-budget-planner', ...others, '/tools/emergency-fund-calculator']}>
+  return <ContentPage section="tools" path={path} title={`How to budget a ${lakhs(salary)} salary`} lede={intro} related={[...postLinks('first-salary-budget', '50-30-20-rule-india'), '/tools/salary-budget-planner', '/tools/monthly-budget-template', ...others, '/tools/emergency-fund-calculator']}>
     <h2>A starting plan for {lakhs(salary)} a month</h2>
     <p>This uses take-home pay and puts rent at 30%. Got a different rent? Type it in and the rest adjusts: wants shrink first, savings last.</p>
     <SalaryPlanner initial={salary} />

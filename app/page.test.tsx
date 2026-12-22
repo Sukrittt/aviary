@@ -32,7 +32,8 @@ describe('landing hero note', () => {
   it('leaves the price out when Razorpay is unreachable', async () => {
     vi.mocked(getPlanPrices).mockRejectedValue(new Error('down'))
     const out = await html()
-    expect(out).not.toContain('/month')
+    // \b so the footer's /tools/monthly-budget-template link doesn't count as a price.
+    expect(out).not.toMatch(/\/month\b/)
     expect(out.match(/Free for 30 days · No card/g)).toHaveLength(2)
   })
 })
