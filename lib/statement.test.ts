@@ -348,6 +348,13 @@ describe('categorizePayees', () => {
     expect(scoreCategory).not.toHaveBeenCalled()
   })
 
+  it('asks about every payee in a long statement, not just the first 40', async () => {
+    scoreCategory.mockReset().mockResolvedValue({ choice: 'Travel', probability: 0.9 })
+    const payees = Array.from({ length: MAX_STATEMENT_ROWS }, (_, i) => `Shop ${i}`)
+    const out = await categorizePayees(payees, categories, {}, caller)
+    expect(payees.filter((p) => !out.get(p)?.category)).toEqual([])
+  })
+
   it('asks Jev when the remembered envelope is gone', async () => {
     scoreCategory.mockReset().mockResolvedValue({ choice: 'Travel', probability: 0.9 })
     const out = await categorizePayees(['IRCTC'], categories, { irctc: 'Trains' }, caller)
