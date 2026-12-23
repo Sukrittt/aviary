@@ -57,7 +57,7 @@ describe('StatementModal', () => {
   it('logs only the ticked rows, each under its hashed client_id', async () => {
     await upload()
     fireEvent.click(screen.getByLabelText('Add Chai, ₹20'))
-    expect(screen.getByText('Pick a category for the ticked rows to log them.')).toBeTruthy()
+    expect(screen.getByText("1 still needs a category, so it won't be logged yet.")).toBeTruthy()
     await userEvent.click(screen.getByLabelText('Pick a category for Chai'))
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Food' }))
     fireEvent.click(screen.getByText('Log 2 · ₹369'))
@@ -71,7 +71,7 @@ describe('StatementModal', () => {
     await upload()
     fireEvent.click(screen.getByText('Tick all'))
     expect(screen.getByLabelText('Add Rapido, ₹120').getAttribute('aria-checked')).toBe('true')
-    expect(screen.getByText('Pick a category for the ticked rows to log them.')).toBeTruthy()
+    expect(screen.getByText("1 still needs a category, so it won't be logged yet.")).toBeTruthy()
     fireEvent.click(screen.getByText('Untick all'))
     expect(screen.getByText('Tick what to add')).toBeTruthy()
   })
@@ -114,6 +114,33 @@ describe('StatementModal', () => {
     expect(screen.getByText('2 payments added')).toBeTruthy()
     expect(screen.getByText('₹469')).toBeTruthy()
     expect(mutateAsync.mock.calls[2][0].client_id).toBe('statement:b')
+  })
+
+  it('logs the rows that have a category, then keeps the rest here to finish', async () => {
+    await upload()
+    fireEvent.click(screen.getByText('Tick all'))
+    // Chai has no category: it must not block the other two.
+    fireEvent.click(screen.getByText('Log 2 · ₹469'))
+    expect(await screen.findByText('2 logged. The rest are up to you.')).toBeTruthy()
+    expect(mutateAsync.mock.calls.map((c) => c[0].client_id)).toEqual(['statement:a', 'statement:b'])
+    expect(screen.queryByLabelText('Add Swiggy, ₹349')).toBeNull()
+    expect(screen.queryByText("You're caught up.")).toBeNull()
+
+    await userEvent.click(screen.getByLabelText('Pick a category for Chai'))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Food' }))
+    fireEvent.click(screen.getByText('Log 1 · ₹20'))
+    expect(await screen.findByText("You're caught up.", {}, { timeout: 3000 })).toBeTruthy()
+    // Both rounds count.
+    expect(screen.getByText('3 payments added')).toBeTruthy()
+    expect(mutateAsync).toHaveBeenCalledTimes(3)
+  })
+
+  it('has nothing to log while no ticked row has a category', async () => {
+    await upload()
+    fireEvent.click(screen.getByLabelText('Add Swiggy, ₹349'))
+    fireEvent.click(screen.getByLabelText('Add Chai, ₹20'))
+    expect(screen.getByText('Pick a category for the ticked rows to log them.')).toBeTruthy()
+    expect((screen.getByText('Pick a category first').closest('button') as HTMLButtonElement).disabled).toBe(true)
   })
 
   it("doesn't count a row the server already had as added", async () => {

@@ -28,8 +28,6 @@ export const MAX_STATEMENT_ROWS = 200
 export const MAX_SCREENSHOTS = 5
 /** A locked pdf's text, past which it's turned away as too big rather than sent: about 150k tokens, a long way past 200 rows. */
 export const MAX_PDF_TEXT = 500_000
-/** Jev calls per upload. Payees past this get the user's history or nothing. */
-const MAX_JEV_PAYEES = 40
 const MAX_PAYEE_LEN = 60
 
 export interface StatementRow {
@@ -330,8 +328,9 @@ type Envelope = Pick<CaptureItem, 'category' | 'categoryConfidence'>
  * One envelope per payee. History counts only for the exact payee the user
  * logged before: word matching, fine for a typed "swiggy dinner", would file
  * every "Swiggy" under Groceries after a few "Swiggy Instamart" rows. The rest
- * go to Jev, which knows merchants, in the order given, up to MAX_JEV_PAYEES;
- * past that the user picks.
+ * go to Jev, which knows merchants, all at once: MAX_STATEMENT_ROWS bounds them,
+ * and 200 together came back in under 2s (2026-12-23). Unsure ones stay blank
+ * for the user to pick.
  */
 export async function categorizePayees(payees: string[], categories: string[], items: Record<string, string>, caller: AiCaller): Promise<Map<string, Envelope>> {
   const out = new Map<string, Envelope>()
@@ -341,10 +340,9 @@ export async function categorizePayees(payees: string[], categories: string[], i
     if (known && categories.includes(known)) out.set(payee, { category: known, categoryConfidence: 1 })
     else unknown.push(payee)
   }
-  const asked = unknown.slice(0, MAX_JEV_PAYEES)
   // No words: assignCategories goes straight to Jev.
-  const answers = await assignCategories(asked.map((item) => ({ item })), categories, {}, caller)
-  asked.forEach((payee, i) => out.set(payee, answers[i]))
+  const answers = await assignCategories(unknown.map((item) => ({ item })), categories, {}, caller)
+  unknown.forEach((payee, i) => out.set(payee, answers[i]))
   return out
 }
 
@@ -377,8 +375,7 @@ export async function buildStatementProposal(auth: Auth, source: StatementSource
   )
   const categories = [...new Set(categoryDocs.map((d) => String(d.name ?? '')).filter(Boolean))]
 
-  // Rows that start checked get Jev first; the rest only if there's room.
-  const payees = [...new Set([...rows.filter((_, i) => !skips[i]), ...rows].map((r) => r.payee))]
+  const payees = [...new Set(rows.map((r) => r.payee))]
   const byPayee = await categorizePayees(payees, categories, map.items, { userId: auth.userId, feature: 'statement' })
   const ids = statementClientIds(rows)
 

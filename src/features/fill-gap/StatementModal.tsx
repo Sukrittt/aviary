@@ -21,7 +21,7 @@ import { splitEmoji } from '@/src/lib/emoji'
 import { track } from '@/src/lib/analytics'
 import { readStatement, StatementFailure, type StatementItem, type StatementProposal } from '@/src/api/statement'
 import { base64Of, dataUrlFromFile } from '../scan-bill/image'
-import { byDay, caughtUp, creditsLine, daySpan, statementExpense, type CaughtUp } from './gap'
+import { byDay, caughtUp, creditsLine, daySpan, statementExpense, uncategorizedLine, type CaughtUp } from './gap'
 
 const MAX_SCREENSHOTS = 5
 /** Categories the done screen lists before folding the rest into "and N more". */
@@ -36,7 +36,8 @@ const LOG_CONCURRENCY = 4
 
 const SKIP_LABEL = { logged: 'Looks logged already', before_last: 'Before your last log' } as const
 
-type RowState = { checked: boolean; category: string }
+/** `logged`: an earlier round already added it, so it's off the list. */
+type RowState = { checked: boolean; category: string; logged?: boolean }
 
 /**
  * "Add from statement or screenshot": the days you didn't log, read back
@@ -134,13 +135,21 @@ export function StatementModal({ onClose, onBack }: { onClose: () => void; onBac
       setLogError(`Couldn't log ${failed === toLog.length ? 'these' : failed}. Check your connection and try again.`)
       return
     }
-    track('statement_logged', { rows: toLog.length, unchecked: proposal.items.length - toLog.length })
+    const waiting = items.filter((i) => rows[i.id].checked && !rows[i.id].category).length
+    track('statement_logged', { rows: toLog.length, unchecked: items.length - toLog.length - waiting, uncategorized: waiting })
+    if (waiting > 0) {
+      // Some ticked rows still have no category: take the logged ones off the list and leave those here to finish.
+      setRows((prev) => ({ ...prev, ...Object.fromEntries(toLog.map((i) => [i.id, { ...prev[i.id], logged: true }])) }))
+      button.reset()
+      return
+    }
     // Everything newly saved here, with the category it was saved under, including rows an earlier failed try saved and you've since unticked.
     setDone(caughtUp(proposal.items.filter((i) => logged.current.get(i.id) != null).map((i) => ({ amount: i.amount, date: i.date, category: logged.current.get(i.id) ?? '' }))))
     button.succeed(() => setPhase('done'))
   }
 
   const busy = button.saving || button.success
+  const items = (proposal?.items ?? []).filter((i) => !rows[i.id]?.logged)
   // Past the picker there's a read to lose, so a stray click on the scrim doesn't close it. The ✕ still does.
   const dismissable = phase === 'pick' || phase === 'error' || phase === 'done'
 
@@ -208,7 +217,9 @@ export function StatementModal({ onClose, onBack }: { onClose: () => void; onBac
 
         {phase === 'review' && proposal && (
           <StatementReview
-            proposal={proposal}
+            items={items}
+            credits={proposal.credits}
+            loggedCount={proposal.items.length - items.length}
             rows={rows}
             busy={busy}
             saving={button.saving}
@@ -335,8 +346,11 @@ const STATEMENT_SOURCES = [
   { icon: FileTextIcon, label: 'PDF statement', hint: 'From your bank' },
 ] as const
 
-function StatementReview({ proposal, rows, busy, saving, success, progress, error, onChange, onLog }: {
-  proposal: StatementProposal
+function StatementReview({ items, credits: creditCount, loggedCount, rows, busy, saving, success, progress, error, onChange, onLog }: {
+  items: StatementItem[]
+  credits: number
+  /** Rows an earlier round already logged, now off the list. */
+  loggedCount: number
   rows: Record<string, RowState>
   busy: boolean
   saving: boolean
@@ -349,13 +363,14 @@ function StatementReview({ proposal, rows, busy, saving, success, progress, erro
   const { formatMoney } = useCurrency()
   const categories = useCategories().data ?? []
   const styleOf = useCategoryStyle()
-  const items = proposal.items
-  const checked = items.filter((i) => rows[i.id]?.checked)
-  const missing = checked.filter((i) => !rows[i.id].category).length
+  const ticked = items.filter((i) => rows[i.id]?.checked)
+  // Only these get logged. A ticked row with no category waits, it doesn't hold up the rest.
+  const checked = ticked.filter((i) => rows[i.id].category)
+  const waiting = uncategorizedLine(ticked.length - checked.length, checked.length)
   const total = checked.reduce((sum, i) => sum + i.amount, 0)
-  const credits = creditsLine(proposal.credits)
+  const credits = creditsLine(creditCount)
   const dates = items.map((i) => i.date).sort()
-  const allOn = checked.length === items.length
+  const allOn = ticked.length === items.length
   const iconOf = (name: string) => categories.find((c) => c.name === name)
   const names = [...new Set(categories.map((c) => c.name))]
 
@@ -445,7 +460,8 @@ function StatementReview({ proposal, rows, busy, saving, success, progress, erro
         ))}
       </div>
       {credits && <p className="gap-note">{credits}</p>}
-      {missing > 0 && <p className="gap-note is-warn">Pick a category for the ticked rows to log them.</p>}
+      {loggedCount > 0 && <p className="gap-note" role="status">{loggedCount} logged. The rest are up to you.</p>}
+      {waiting && <p className="gap-note is-warn">{waiting}</p>}
       {error && <p className="erd-log-error" role="alert">{error}</p>}
       <SuccessButton
         type="button"
@@ -457,10 +473,10 @@ function StatementReview({ proposal, rows, busy, saving, success, progress, erro
         aria-busy={saving}
         savingLabel={checked.length > 1 ? `Logging ${progress} of ${checked.length}…` : 'Logging…'}
         successLabel={`Logged ${checked.length}`}
-        disabled={busy || checked.length === 0 || missing > 0}
+        disabled={busy || checked.length === 0}
         onClick={() => onLog(checked)}
       >
-        {checked.length ? `Log ${checked.length} · ${formatMoney(total)}` : 'Tick what to add'}
+        {checked.length ? `Log ${checked.length} · ${formatMoney(total)}` : ticked.length ? 'Pick a category first' : 'Tick what to add'}
       </SuccessButton>
     </div>
   )
