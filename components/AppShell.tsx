@@ -2,10 +2,12 @@
 
 import type { ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
+import dynamic from 'next/dynamic'
 import { useAppearance } from './AppearanceProvider'
-import { CaptureTip } from './CaptureTip'
-import { ChangelogAnnouncement } from './ChangelogAnnouncement'
-import { FeedbackFab } from './FeedbackFab'
+import { isAppPage } from './OnboardingGate'
+
+// Lazy: this shell wraps every page, and public pages never show these.
+const AppOverlays = dynamic(() => import('./AppOverlays').then((m) => m.AppOverlays))
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? ''
@@ -23,9 +25,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="mc-layout">
         <section className="mc-main">{children}</section>
       </div>
-      <ChangelogAnnouncement />
-      <CaptureTip />
-      <FeedbackFab />
+      {isAppPage(pathname) && <AppOverlays />}
     </main>
   )
 }
