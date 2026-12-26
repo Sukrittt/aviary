@@ -19,3 +19,12 @@ it.each(['/', '/blog/student-budget-india', '/legal/pricing', '/sign-in'])('leav
   await new Promise((r) => setTimeout(r, 20))
   expect(screen.queryByText('overlays')).toBeNull()
 })
+
+it('keeps the overlays mounted after leaving an app page, so a claimed changelog card is not lost', async () => {
+  nav.pathname = '/expense'
+  const { rerender } = render(<AppShell>page</AppShell>)
+  expect(await screen.findByText('overlays')).toBeInTheDocument()
+  nav.pathname = '/legal/pricing'
+  rerender(<AppShell>page</AppShell>)
+  expect(screen.getByText('overlays')).toBeInTheDocument()
+})

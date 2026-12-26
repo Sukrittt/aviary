@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import { useAppearance } from './AppearanceProvider'
@@ -12,6 +12,11 @@ const AppOverlays = dynamic(() => import('./AppOverlays').then((m) => m.AppOverl
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? ''
   const { theme, density } = useAppearance()
+  // Once loaded they stay mounted: the changelog card is claimed only once, so
+  // unmounting it on a soft navigation would lose it. Each hides itself off-app.
+  const onAppPage = isAppPage(pathname)
+  const [showOverlays, setShowOverlays] = useState(onAppPage)
+  if (onAppPage && !showOverlays) setShowOverlays(true)
 
   // Every route draws its own chrome (sidebar, headers, tabbar); this shell
   // only carries the theme/density classes and the expense nav flag.
@@ -25,7 +30,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="mc-layout">
         <section className="mc-main">{children}</section>
       </div>
-      {isAppPage(pathname) && <AppOverlays />}
+      {showOverlays && <AppOverlays />}
     </main>
   )
 }
