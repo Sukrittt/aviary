@@ -12,6 +12,8 @@ export default defineConfig({
   // Same MDX setup as next.config.ts, so blog posts render in tests.
   plugins: [{ enforce: 'pre', ...mdx({ remarkPlugins: [remarkGfm], providerImportSource: '@/mdx-components' }) }, react()],
   test: {
+    // Default is cores-1 (9 here): one full run fills a 16 GB Mac. CI keeps the default.
+    maxWorkers: process.env.CI ? undefined : 2,
     setupFiles: ['./vitest.setup.ts'],
     // Node 25's own global `localStorage` (on by default) otherwise wins over
     // jsdom's and is missing `.clear()`. Set here rather than only in the
