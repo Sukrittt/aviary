@@ -1,11 +1,12 @@
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/seo'
+import { postLinks } from '@/lib/blog'
 import { ContentPage, Screen, SoftCta } from '@/src/components/content/ContentPage'
 
 export const metadata = pageMetadata('/features/recurring-expenses')
 
 export default function RecurringExpensesPage() {
-  return <ContentPage section="features" path="/features/recurring-expenses" title="Track subscriptions and recurring expenses" lede={<>Rent, EMIs, the milk bill, Netflix, Spotify, the gym. They come every month whether you notice or not. In Aviary they log themselves, and you get a heads-up before a renewal charges.</>} related={['/features/budget-without-bank-linking', '/features/ask-aviary', '/tools/salary-budget-planner']}>
+  return <ContentPage section="features" path="/features/recurring-expenses" title="Track subscriptions and recurring expenses" lede={<>Rent, EMIs, the milk bill, Netflix, Spotify, the gym. They come every month whether you notice or not. In Aviary they log themselves, and you get a heads-up before a renewal charges.</>} related={[...postLinks('budget-with-credit-card'), '/features/budget-without-bank-linking', '/features/ask-aviary', '/tools/salary-budget-planner']}>
     <Screen src="/landing/subscriptions.png" alt="Aviary’s Subscriptions screen: ₹2,636 a month across 6 subscriptions, about ₹31,632 a year, with cult.fit and Netflix the biggest." caption="Six subscriptions, ₹2,636 a month. About ₹31,632 a year." />
 
     <h2>See what you’re really paying</h2>

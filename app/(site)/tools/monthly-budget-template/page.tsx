@@ -24,7 +24,7 @@ const FAQS = [
 ]
 
 export default function MonthlyBudgetTemplatePage() {
-  return <ContentPage section="tools" path="/tools/monthly-budget-template" title="Free monthly budget template in rupees" lede={<>A budget sheet for Excel and Google Sheets, made for a salary in ₹. Type what you take home, log what you spend, and see what’s left in every category.</>} related={[...postLinks('zero-based-budgeting-salary-india', 'why-budgets-fail'), '/tools/salary-budget-planner', '/tools/sinking-fund-calculator', '/compare/budget-spreadsheet']}>
+  return <ContentPage section="tools" path="/tools/monthly-budget-template" title="Free monthly budget template in rupees" lede={<>A budget sheet for Excel and Google Sheets, made for a salary in ₹. Type what you take home, log what you spend, and see what’s left in every category.</>} related={[...postLinks('money-reset-2027', 'student-budget-india', 'zero-based-budgeting-salary-india', 'why-budgets-fail'), '/tools/salary-budget-planner', '/tools/sinking-fund-calculator', '/compare/budget-spreadsheet']}>
     <p><a className="lp-button lp-button--dark" href={TEMPLATE} download>Download the template (.xlsx)</a></p>
     <p>No sign-up. It opens in Excel, and in Google Sheets once you upload it to Drive.</p>
 
