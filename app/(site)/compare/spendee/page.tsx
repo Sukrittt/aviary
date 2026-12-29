@@ -1,12 +1,14 @@
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/seo'
-import { COMPARE_CHECKED } from '@/lib/content'
 import { CompareTable, ContentPage, SoftCta, Sources } from '@/src/components/content/ContentPage'
 
 export const metadata = pageMetadata('/compare/spendee')
 
+// Rechecked on its own when Spendee changed its prices.
+const CHECKED = 'December 2026'
+
 export default function SpendeePage() {
-  return <ContentPage section="compare" path="/compare/spendee" title="Aviary vs Spendee" kicker={`Compare · Facts checked ${COMPARE_CHECKED}`} lede={<>Spendee is a money tracker from Prague. You keep your spending in wallets, set budgets as limits on categories, and on Premium it syncs with your bank. Aviary is an envelope budget: you give all your money a job first, and every spend shows what’s left for that job.</>} related={['/compare/wallet', '/compare/monefy', '/features/shared-budgets']}>
+  return <ContentPage section="compare" path="/compare/spendee" title="Aviary vs Spendee" kicker={`Compare · Facts checked ${CHECKED}`} lede={<>Spendee is a money tracker from Prague. You keep your spending in wallets, set budgets as limits on categories, and on Premium it syncs with your bank. Aviary is an envelope budget: you give all your money a job first, and every spend shows what’s left for that job.</>} related={['/compare/wallet', '/compare/monefy', '/features/shared-budgets']}>
     <p>Spendee’s budgets cap what you spend. Aviary starts from the money you have and plans all of it. And if you’ve got years of records in Spendee, they can come with you.</p>
 
     <h2>The short version</h2>
@@ -31,10 +33,10 @@ export default function SpendeePage() {
 
     <h2>Side by side</h2>
     <CompareTable them="Spendee" rows={[
-      ['Price', '₹199 a month in India or $4.99 a month on the web elsewhere, after a 30-day free trial with no card', 'Free for one cash wallet and one budget. Plus is $1.99 a month or $14.99 a year, and Premium is $5.99 a month or $35.99 a year, with local prices that vary by country. On the App Store in India, in-app purchases run from ₹249 to ₹9,900, including Lifetime Premium at ₹9,900. Paid plans have a 7-day trial'],
+      ['Price', '₹199 a month in India or $4.99 a month on the web elsewhere, after a 30-day free trial with no card', 'Free for one cash wallet and one total budget. In India, Plus is ₹249 a month or ₹2,999 a year, and Premium is ₹599 a month or ₹3,999 a year. In the US, Plus is $2.49 or $27.99, and Premium is $6.99 or $35.99. Lifetime Premium is a one-time purchase, listed at ₹9,900 in India, when it’s offered. Some plans come with a free trial'],
       ['Method', 'Envelope budgeting: every bit of income gets a category before you spend', 'Money tracker with budgets as limits on chosen categories and wallets, with a daily amount you can spend to stay on track'],
-      ['Bank or SMS sync', 'None. You log spends yourself, and can catch up from a CSV, Excel or PDF statement', 'Bank, e-wallet and crypto sync on Premium, with 2,500+ providers listed. Free and Plus are manual'],
-      ['Platforms', 'Android and web. No iPhone app yet', 'Android, iPhone and web. Plans are bought in the phone app'],
+      ['Bank or SMS sync', 'None. You log spends yourself, and can catch up from a CSV, Excel or PDF statement', 'Bank, e-wallet and crypto sync on Premium, with over 9,000 banks listed. Free and Plus are manual'],
+      ['Platforms', 'Android and web. No iPhone app yet', 'Android, iPhone and web. One plan works on all of them'],
       ['Sharing', 'Up to 6 people in a budget on one plan, each on their own phone, with who-logged-what on every spend', 'Shared cash wallets on Plus or Premium. Only the owner pays, and bank wallets can’t be shared'],
       ['Currency', 'One currency per budget', 'Many currencies'],
       ['Logging help', 'Habit nudges, type several spends in one line, bill scanning, recurring expenses, widget', 'Bank sync and automatic categories on Premium, receipt scanning, scheduled transactions, labels'],
@@ -53,22 +55,22 @@ export default function SpendeePage() {
     <ul>
       <li><strong>Bank sync.</strong> If you’d rather not log by hand, Premium connects banks, e-wallets like PayPal and crypto wallets, and sorts new transactions into categories. India is on its list of countries, so check your bank there before you pay.</li>
       <li><strong>iPhone.</strong> Spendee runs on iPhone as well as Android and the web. Aviary has no iPhone app yet.</li>
-      <li><strong>A free tier and a cheap one.</strong> One wallet and one budget cost nothing, Plus is $1.99 a month, and Lifetime Premium is a single payment instead of a subscription.</li>
+      <li><strong>A free tier and a cheap one.</strong> One wallet and one budget cost nothing, Plus is ₹249 a month ($2.49 in the US), and Lifetime Premium, when it’s offered, is a single payment instead of a subscription.</li>
       <li><strong>Many currencies.</strong> It’s made for travel, with wallets and spends in more than one currency.</li>
-      <li><strong>Trust at scale.</strong> Over 1 million downloads on Google Play, rated 4.4.</li>
+      <li><strong>Trust at scale.</strong> Over 1 million downloads on Google Play, rated 4.3.</li>
     </ul>
 
-    <Sources checked={COMPARE_CHECKED} links={[
-      ['https://www.spendee.com/pricing', 'Spendee pricing (Basic, Plus and Premium, what each includes, 7-day trial)'],
-      ['https://www.spendee.com/bank-connect', 'Spendee bank connect (2,500+ providers, supported countries)'],
-      ['https://help.spendee.com/article/200-is-spendee-for-free', 'Spendee help: is Spendee free?'],
-      ['https://help.spendee.com/article/203-what-is-spendee-plus', 'Spendee help: Spendee Plus (prices and features)'],
-      ['https://help.spendee.com/article/202-what-is-spendee-premium', 'Spendee help: Spendee Premium (prices, bank sync)'],
-      ['https://help.spendee.com/article/205-what-is-lifetime-premium', 'Spendee help: Lifetime Premium'],
-      ['https://help.spendee.com/article/224-shared-wallets', 'Spendee help: shared wallets'],
-      ['https://help.spendee.com/article/131-budget-my-money', 'Spendee help: budgets'],
-      ['https://help.spendee.com/article/199-spendee-web-app', 'Spendee help: the web app'],
-      ['https://help.spendee.com/article/137-export-transactions', 'Spendee help: data export (phone app only, CSV or XLS, 365 days on free)'],
+    <Sources checked={CHECKED} links={[
+      ['https://www.spendee.com/in/pricing/', 'Spendee pricing, India (Free, Plus, Premium and Lifetime, what each includes)'],
+      ['https://www.spendee.com/pricing/', 'Spendee pricing, US (prices in $)'],
+      ['https://www.spendee.com/bank-connect', 'Spendee bank connection (over 9,000 banks)'],
+      ['https://www.spendee.com/help/is-spendee-free/', 'Spendee help: is Spendee free?'],
+      ['https://www.spendee.com/help/free-trial/', 'Spendee help: free trial'],
+      ['https://www.spendee.com/help/lifetime-premium/', 'Spendee help: Lifetime Premium'],
+      ['https://www.spendee.com/help/shared-wallets/', 'Spendee help: shared wallets'],
+      ['https://www.spendee.com/help/budgets/', 'Spendee help: budgets'],
+      ['https://www.spendee.com/help/web-app/', 'Spendee help: the web app'],
+      ['https://www.spendee.com/help/export-data/', 'Spendee help: data export (phone app only, CSV for up to 365 days on free)'],
       ['https://play.google.com/store/apps/details?id=com.cleevio.spendee&hl=en_IN', 'Spendee on Google Play, India (features, downloads, rating, in-app prices)'],
       ['https://apps.apple.com/in/app/spendee-budget-money-tracker/id635861140', 'Spendee on the App Store, India (iPhone, in-app purchase prices in ₹)'],
     ]} />
